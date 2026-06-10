@@ -50,6 +50,10 @@ function update_script() {
     cp -a keycloak.old/conf/. keycloak/conf/
     cp -a keycloak.old/providers/. keycloak/providers/ 2>/dev/null || true
     cp -a keycloak.old/themes/. keycloak/themes/ 2>/dev/null || true
+    chown -R keycloak:keycloak /opt/keycloak
+    # Re-bake build-time options for the new version
+    $STD runuser -u keycloak -- env JAVA_HOME="/usr/lib/jvm/temurin-21-jdk-amd64" \
+      /opt/keycloak/bin/kc.sh build --db=postgres
     rm -rf keycloak.old
     msg_ok "Updated Keycloak"
 
@@ -69,3 +73,5 @@ msg_ok "Completed successfully!\n"
 echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
 echo -e "${INFO}${YW}Access it using the following URL:${CL}"
 echo -e "${GATEWAY}${BGN}http://${IP}:8080/admin${CL}"
+echo -e "${INFO}${YW}Admin & DB credentials saved inside the container at:${CL}"
+echo -e "${TAB}${BGN}/root/keycloak.creds${CL}"
