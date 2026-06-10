@@ -6,8 +6,8 @@
 if ! command -v curl >/dev/null 2>&1; then
   apk update && apk add curl >/dev/null 2>&1
 fi
-source <(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/core.func)
-source <(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/error_handler.func)
+source <(curl -fsSL https://raw.githubusercontent.com/randomparity/ProxmoxVE/test/keycloak-fork/misc/core.func)
+source <(curl -fsSL https://raw.githubusercontent.com/randomparity/ProxmoxVE/test/keycloak-fork/misc/error_handler.func)
 load_functions
 catch_errors
 
@@ -164,7 +164,7 @@ EOF
     fi
   fi
   local tools_content
-  tools_content=$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/tools.func) || {
+  tools_content=$(curl -fsSL https://raw.githubusercontent.com/randomparity/ProxmoxVE/test/keycloak-fork/misc/tools.func) || {
     msg_error "Failed to download tools.func"
     exit 115
   }
@@ -243,7 +243,7 @@ EOF
     msg_ok "Customized Container"
   fi
 
-  echo "bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/${app}.sh)\"" >/usr/bin/update
+  echo "bash -c \"\$(curl -fsSL https://raw.githubusercontent.com/randomparity/ProxmoxVE/test/keycloak-fork/ct/${app}.sh)\"" >/usr/bin/update
   chmod +x /usr/bin/update
   post_progress_to_api
 }
